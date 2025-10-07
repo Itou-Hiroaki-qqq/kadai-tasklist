@@ -30,9 +30,10 @@ class TasksController extends Controller
     {
         $validated = $request->validate([
             'content' => 'required|string|max:255',
+            'status'  => 'required|string|max:10',
         ]);
 
-        \App\Models\Task::create($validated);
+        Task::create($validated);
 
         return redirect()->route('tasks.index')->with('success', 'タスクを追加しました！');
     }
@@ -54,6 +55,7 @@ class TasksController extends Controller
     {
         $validated = $request->validate([
             'content' => 'required|string|max:255',
+            'status'  => 'required|string|max:10',
         ]);
 
         $task->update($validated);

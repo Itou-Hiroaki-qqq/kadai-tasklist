@@ -28,6 +28,14 @@
                 placeholder="タスク内容を入力してください">{{ old('content') }}</textarea>
         </div>
 
+        {{-- ステータス入力 --}}
+        <div>
+            <label for="status" class="block text-sm font-medium mb-2">ステータス</label>
+            <input id="status" name="status" type="text" maxlength="10"
+                class="input input-bordered w-full"
+                placeholder="ステータスを入力してください" value="{{ old('status') }}">
+        </div>
+
         <div class="flex justify-end gap-2">
             <a href="{{ route('tasks.index') }}" class="btn">キャンセル</a>
             <button type="submit" class="btn btn-primary">登録</button>

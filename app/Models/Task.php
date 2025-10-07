@@ -11,5 +11,5 @@ class Task extends Model
     use HasFactory;
 
     //一括代入を許可するカラム
-    protected $fillable = ['content'];
+    protected $fillable = ['content', 'status'];
 }

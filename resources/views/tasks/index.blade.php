@@ -14,6 +14,7 @@
                 <tr>
                     <th>ID</th>
                     <th>内容</th>
+                    <th>ステータス</th>
                     <th>操作</th>
                 </tr>
             </thead>
@@ -26,6 +27,7 @@
                             {{ $task->content }}
                         </a>
                     </td>
+                    <td>{{ $task->status }}</td>
                     <td class="flex gap-2">
                         <a href="{{ route('tasks.edit', $task) }}" class="btn btn-sm">編集</a>
                         <form action="{{ route('tasks.destroy', $task) }}" method="POST"

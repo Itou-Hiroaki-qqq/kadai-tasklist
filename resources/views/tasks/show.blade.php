@@ -12,6 +12,11 @@
     </div>
 
     <div class="mb-4">
+        <p class="text-sm text-gray-500 mb-1">ステータス</p>
+        <p class="font-semibold">{{ $task->status }}</p>
+    </div>
+
+    <div class="mb-4">
         <p class="text-sm text-gray-500 mb-1">内容</p>
         <div class="p-3 bg-base-200 rounded-lg prose">
             {{ $task->content }}
