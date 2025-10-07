@@ -1,13 +1,21 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
 @plugin "daisyui";
+
+/* DaisyUI テーマ設定 */
+@config {
+    theme: "dark";
+}
+
 @plugin "@tailwindcss/typography";
 
+/* どのファイルをスキャンしてクラスを検出するか（v4では CSS側に書けます） */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* 任意のカスタム */
+body {
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
