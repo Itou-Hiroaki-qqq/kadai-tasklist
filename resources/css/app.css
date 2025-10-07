@@ -2,11 +2,6 @@
 
 @plugin "daisyui";
 
-/* DaisyUI テーマ設定 */
-@config {
-    theme: "dark";
-}
-
 @plugin "@tailwindcss/typography";
 
 /* どのファイルをスキャンしてクラスを検出するか（v4では CSS側に書けます） */

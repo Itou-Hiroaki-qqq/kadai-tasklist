@@ -6,7 +6,7 @@
 <div class="max-w-2xl mx-auto bg-base-100 shadow-xl rounded-box p-6">
     <h1 class="text-2xl font-bold text-blue-600 mb-6">タスク編集</h1>
 
-    {{-- バリデーションエラー表示 --}}
+    {{-- エラー表示 --}}
     @if ($errors->any())
         <div class="alert alert-error mb-6">
             <ul class="list-disc list-inside text-sm">
