@@ -10,13 +10,8 @@ class TasksController extends Controller
     // 一覧表示
     public function index()
     {
-        // Task モデルから全件取得（新しい順）
         $tasks = Task::orderBy('id', 'desc')->paginate(10);
-
-        // ビューにデータを渡して表示
-        return view('tasks.index', [
-            'tasks' => $tasks,
-        ]);
+        return view('tasks.index', ['tasks' => $tasks]);
     }
 
     // 新規作成フォーム
@@ -28,12 +23,17 @@ class TasksController extends Controller
     // 登録処理
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        // バリデーション
+        $request->validate([
             'content' => 'required|string|max:255',
             'status'  => 'required|string|max:10',
         ]);
 
-        Task::create($validated);
+        // モデルに値を代入して保存
+        $task = new Task;
+        $task->content = $request->content;
+        $task->status  = $request->status;
+        $task->save();
 
         return redirect()->route('tasks.index')->with('success', 'タスクを追加しました！');
     }
@@ -53,12 +53,16 @@ class TasksController extends Controller
     // 更新処理
     public function update(Request $request, Task $task)
     {
-        $validated = $request->validate([
+        // バリデーション
+        $request->validate([
             'content' => 'required|string|max:255',
             'status'  => 'required|string|max:10',
         ]);
 
-        $task->update($validated);
+        // モデルに値を上書きして保存
+        $task->content = $request->content;
+        $task->status  = $request->status;
+        $task->save();
 
         return redirect()->route('tasks.show', $task)->with('success', 'タスクを更新しました！');
     }
@@ -67,7 +71,6 @@ class TasksController extends Controller
     public function destroy(Task $task)
     {
         $task->delete();
-
         return redirect()->route('tasks.index')->with('success', 'タスクを削除しました！');
     }
 }

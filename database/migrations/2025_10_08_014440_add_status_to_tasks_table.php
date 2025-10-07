@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tasks', function (Blueprint $table) {
-            $table->string('status', 10);
+            $table->string('status', 10); // VARCHAR(10) で NOT NULL 制約付き
         });
     }
 

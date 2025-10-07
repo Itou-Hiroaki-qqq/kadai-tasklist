@@ -8,13 +8,13 @@
 
     {{-- エラー表示 --}}
     @if ($errors->any())
-        <div class="alert alert-error mb-6">
-            <ul class="list-disc list-inside text-sm">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+    <div class="alert alert-error mb-6">
+        <ul class="list-disc list-inside text-sm">
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
     @endif
 
     {{-- 編集フォーム --}}
@@ -22,20 +22,27 @@
         @csrf
         @method('PUT')
 
+        {{-- 内容 --}}
         <div>
-            <label for="content" class="block text-sm font-medium mb-2">内容</label>
-            <textarea id="content" name="content" rows="4"
-                class="textarea textarea-bordered w-full"
-                placeholder="タスク内容を入力してください">{{ old('content', $task->content) }}</textarea>
+            <label for="content" class="label">
+                <span class="label-text">内容:</span>
+            </label>
+            <input type="text" id="content" name="content"
+                class="input input-bordered w-full"
+                value="{{ old('content', $task->content) }}"
+                placeholder="タスク内容を入力してください">
         </div>
 
-        {{-- ステータス入力 --}}
+        {{-- ステータス --}}
         <div>
-            <label for="status" class="block text-sm font-medium mb-2">ステータス</label>
-            <input id="status" name="status" type="text" maxlength="10"
+            <label for="status" class="label">
+                <span class="label-text">ステータス:</span>
+            </label>
+            <input type="text" id="status" name="status"
                 class="input input-bordered w-full"
-                placeholder="ステータスを入力してください"
-                value="{{ old('status', $task->status) }}">
+                value="{{ old('status', $task->status) }}"
+                placeholder="ステータスを入力してください（例：未着手、進行中、完了など）"
+                maxlength="10">
         </div>
 
         <div class="flex justify-end gap-2">
