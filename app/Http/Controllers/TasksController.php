@@ -27,6 +27,14 @@ class TasksController extends Controller
         $request->validate([
             'content' => 'required|string|max:255',
             'status'  => 'required|string|max:10',
+        ], [
+            'content.required' => 'タスク内容は必須です',
+            'content.string'   => 'タスク内容は文字列で入力してください',
+            'content.max'      => 'タスク内容は255文字以内で入力してください',
+
+            'status.required'  => 'ステータスは必須です',
+            'status.string'    => 'ステータスは文字列で入力してください',
+            'status.max'       => 'ステータスは10文字以内で入力してください',
         ]);
 
         // モデルに値を代入して保存
@@ -57,6 +65,14 @@ class TasksController extends Controller
         $request->validate([
             'content' => 'required|string|max:255',
             'status'  => 'required|string|max:10',
+        ], [
+            'content.required' => 'タスク内容は必須です',
+            'content.string'   => 'タスク内容は文字列で入力してください',
+            'content.max'      => 'タスク内容は255文字以内で入力してください',
+
+            'status.required'  => 'ステータスは必須です',
+            'status.string'    => 'ステータスは文字列で入力してください',
+            'status.max'       => 'ステータスは10文字以内で入力してください',
         ]);
 
         // モデルに値を上書きして保存
