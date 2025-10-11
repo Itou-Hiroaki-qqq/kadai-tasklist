@@ -4,14 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TasksController extends Controller
 {
     // 一覧表示
     public function index()
     {
-        $tasks = Task::orderBy('id', 'desc')->paginate(10);
-        return view('tasks.index', ['tasks' => $tasks]);
+        // 現在ログインしているユーザーを取得
+        $user = Auth::user();
+
+        // 自分のタスクだけを取得
+        $tasks = $user->tasks()
+            ->orderBy('id', 'desc')
+            ->paginate(10);
+
+        return view('tasks.index', compact('tasks'));
     }
 
     // 新規作成フォーム
@@ -37,30 +45,45 @@ class TasksController extends Controller
             'status.max'       => 'ステータスは10文字以内で入力してください',
         ]);
 
-        // モデルに値を代入して保存
-        $task = new Task;
-        $task->content = $request->content;
-        $task->status  = $request->status;
-        $task->save();
+        // 認証ユーザーと紐付けてタスクを作成
+        $request->user()->tasks()->create([
+            'content' => $request->content,
+            'status'  => $request->status,
+        ]);
 
-        return redirect()->route('tasks.index')->with('success', 'タスクを追加しました！');
+        return redirect()
+            ->route('tasks.index')
+            ->with('success', 'タスクを追加しました！');
     }
 
     // 詳細表示
     public function show(Task $task)
     {
+        // 他人のタスクならアクセス禁止
+        if ($task->user_id !== Auth::id()) {
+            return redirect()->route('tasks.index')->with('error', '他人のタスクにはアクセスできません');
+        }
+
         return view('tasks.show', compact('task'));
     }
 
     // 編集フォーム
     public function edit(Task $task)
     {
+        if ($task->user_id !== Auth::id()) {
+            return redirect()->route('tasks.index')->with('error', '他人のタスクは編集できません');
+        }
+
         return view('tasks.edit', compact('task'));
     }
 
     // 更新処理
     public function update(Request $request, Task $task)
     {
+        if ($task->user_id !== Auth::id()) {
+            return redirect()->route('tasks.index')->with('error', '他人のタスクは更新できません');
+        }
+
         // バリデーション
         $request->validate([
             'content' => 'required|string|max:255',
@@ -75,10 +98,11 @@ class TasksController extends Controller
             'status.max'       => 'ステータスは10文字以内で入力してください',
         ]);
 
-        // モデルに値を上書きして保存
-        $task->content = $request->content;
-        $task->status  = $request->status;
-        $task->save();
+        // 更新
+        $task->update([
+            'content' => $request->content,
+            'status'  => $request->status,
+        ]);
 
         return redirect()->route('tasks.show', $task)->with('success', 'タスクを更新しました！');
     }
@@ -86,6 +110,10 @@ class TasksController extends Controller
     // 削除処理
     public function destroy(Task $task)
     {
+        if ($task->user_id !== Auth::id()) {
+            return redirect()->route('tasks.index')->with('error', '他人のタスクは削除できません');
+        }
+
         $task->delete();
         return redirect()->route('tasks.index')->with('success', 'タスクを削除しました！');
     }

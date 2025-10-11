@@ -11,5 +11,11 @@ class Task extends Model
     use HasFactory;
 
     //一括代入を許可するカラム
-    protected $fillable = ['content', 'status'];
+    protected $fillable = ['content', 'status', 'user_id'];
+
+     // Task は User に属する
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -1,52 +1,49 @@
 @extends('layouts.app')
 
-@section('title', 'タスク新規作成')
+@section('title', '新規タスク作成')
 
 @section('content')
-<div class="max-w-2xl mx-auto bg-base-100 shadow-xl rounded-box p-6">
-    <h1 class="text-2xl font-bold text-blue-600 mb-6">タスク新規作成</h1>
+<div class="max-w-2xl mx-auto px-4">
+    <h1 class="text-2xl font-bold text-blue-600 mb-6">📝 新規タスク作成</h1>
 
-    {{-- エラー表示 --}}
+    {{-- バリデーションエラー表示 --}}
     @if ($errors->any())
-    <div class="alert alert-error mb-6">
-        <ul class="list-disc list-inside text-sm">
-            @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
+        <div class="mb-6 p-4 bg-red-100 text-red-800 rounded">
+            <ul class="list-disc list-inside">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     @endif
 
-    {{-- 作成フォーム --}}
-    <form action="{{ route('tasks.store') }}" method="POST" class="space-y-6">
+    <form action="{{ route('tasks.store') }}" method="POST" class="space-y-6 bg-white p-6 rounded shadow">
         @csrf
 
         {{-- 内容 --}}
         <div>
-            <label for="content" class="label">
-                <span class="label-text">内容:</span>
-            </label>
-            <input type="text" id="content" name="content"
-                class="input input-bordered w-full"
-                value="{{ old('content') }}"
-                placeholder="タスク内容を入力してください">
+            <label for="content" class="block font-semibold text-gray-700 mb-2">タスク内容</label>
+            <input type="text" name="content" id="content"
+                class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value="{{ old('content') }}" required>
         </div>
 
         {{-- ステータス --}}
         <div>
-            <label for="status" class="label">
-                <span class="label-text">ステータス:</span>
-            </label>
-            <input type="text" id="status" name="status"
-                class="input input-bordered w-full"
-                value="{{ old('status') }}"
-                placeholder="ステータスを入力してください（例：未着手、進行中、完了など）"
-                maxlength="10">
+            <label for="status" class="block font-semibold text-gray-700 mb-2">ステータス</label>
+            <input type="text" name="status" id="status"
+                class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value="{{ old('status') }}" required>
         </div>
 
-        <div class="flex justify-end gap-2">
-            <a href="{{ route('tasks.index') }}" class="btn">キャンセル</a>
-            <button type="submit" class="btn btn-primary">登録</button>
+        {{-- ボタン --}}
+        <div class="flex items-center justify-between">
+            <a href="{{ route('tasks.index') }}" class="text-gray-600 hover:underline">← 戻る</a>
+
+            <button type="submit"
+                class="px-5 py-2 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition">
+                登録する
+            </button>
         </div>
     </form>
 </div>

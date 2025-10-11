@@ -1,10 +1,29 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TasksController;
+use Illuminate\Support\Facades\Route;
 
-// 7つのCRUD操作をまとめて登録
-Route::resource('tasks', TasksController::class);
+// トップページ → タスク一覧へリダイレクト（ログイン必須にする）
+Route::get('/', function () {
+    return redirect()->route('tasks.index');
+});
 
-// トップページを「タスク一覧」に設定
-Route::get('/', [TasksController::class, 'index']);
+// ダッシュボード（不要なら削除してOK。残す場合はログイン必須のまま）
+Route::get('/dashboard', function () {
+    return redirect()->route('tasks.index');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+// 認証が必要なルートグループ
+Route::middleware('auth')->group(function () {
+    // プロフィール関連
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // タスク関連（index, create, store, show, edit, update, destroy）
+    Route::resource('tasks', TasksController::class);
+});
+
+// Breeze が生成した認証ルート
+require __DIR__ . '/auth.php';
