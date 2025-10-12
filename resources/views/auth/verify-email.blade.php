@@ -1,30 +1,32 @@
 <x-guest-layout>
     <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
+        {{ __('ご登録ありがとうございます！はじめる前に、登録されたメールアドレス宛に送信された確認メールのリンクをクリックして、メールアドレスの認証を完了してください。もしメールが届いていない場合は、再送信することもできます。') }}
     </div>
 
     @if (session('status') == 'verification-link-sent')
         <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+            {{ __('新しい確認用リンクを登録時のメールアドレスへ送信しました。メールボックスをご確認ください。') }}
         </div>
     @endif
 
     <div class="mt-4 flex items-center justify-between">
+        <!-- 認証メール再送信ボタン -->
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
-
             <div>
                 <x-primary-button>
-                    {{ __('Resend Verification Email') }}
+                    {{ __('確認メールを再送信する') }}
                 </x-primary-button>
             </div>
         </form>
 
+        <!-- ログアウトボタン -->
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
+            <button
+                type="submit"
+                class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                {{ __('ログアウト') }}
             </button>
         </form>
     </div>
